@@ -24,7 +24,7 @@ localStorage.setItem(BASE,J({u:user.id,d:sent}));status('Tersinkron');break}
 save=()=>{local();status('Belum terkirim');clearTimeout(timer);timer=setTimeout(sync,800)};
 const btnH=(t,fn)=>{const b=document.createElement('button');b.textContent=t;b.onclick=fn;$('header').append(b);return b};
 btnH('',sync).id='sync';
-btnH('Keluar',async()=>{await sync();if(!eq(base(),D))return toast('Masih ada perubahan belum terkirim.');await sb.auth.signOut();localStorage.removeItem(KEY);localStorage.removeItem(BASE);location.reload()});
+btnH('Keluar',async()=>{await sync();if(!eq(base(),D)&&!confirm('Ada data di perangkat ini yang belum terkirim ke cloud. Tetap keluar? Data itu akan hilang.'))return;await sb.auth.signOut();localStorage.removeItem(KEY);localStorage.removeItem(BASE);location.reload()});
 btnH('Analisis AI',async()=>{if(!C.worker)return toast('Alamat Worker belum diisi.');toast('Menganalisis…');try{
 const b=today().slice(0,7),ringkasan={bulan:b,pemasukan:masuk(b),pengeluaran:keluar(b),perKategori:katKeluar(b),anggaran:D.anggaran[b]||{},totalSaldo:total()};
 const{data}=await sb.auth.getSession(),r=await fetch(C.worker.replace(/\/$/,'')+'/ai',{method:'POST',headers:{Authorization:'Bearer '+data.session.access_token},body:J(ringkasan)}),j=await r.json();
